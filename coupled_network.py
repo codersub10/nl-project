@@ -73,7 +73,7 @@ axes[1].set_ylabel("$X_i(t)$")
 axes[1].grid(True, alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("day3_coupled_synchronization.png", dpi=300)
+plt.savefig("figures/coupled_synchronization.png", dpi=300)
 plt.show()
 
 print(f"Final Sync Error (epsilon=0.5): {err_weak[-1]:.4f}")
