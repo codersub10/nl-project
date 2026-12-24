@@ -52,7 +52,7 @@ def run_network_sim(N=50, k_neighbors=4, e_start=0.0, e_end=25.0, dt=0.01, t_max
     
     for t in range(1, num_steps):
         epsilon += (e_end-e_start)*(1/num_steps)
-        noise = np.array(noise_level * np.sqrt(dt) * rng.uniform(0.0, 1.0, size=trajectory[t].shape))
+        noise = np.array(noise_level * np.sqrt(dt) * rng.normal(0.0, 1.0, size=trajectory[t].shape))
 
         trajectory[t] = rk4_step_network(trajectory[t - 1], L, epsilon, dt) + noise
         epsilon_history[t] = epsilon
