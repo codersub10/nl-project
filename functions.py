@@ -68,7 +68,7 @@ def find_collapse_time(time, error):
 from scipy.stats import kendalltau
 import numpy as np
 
-def find_kendall_tau(t_c, indicator, K, t_axis, tau_thresh=0.8, M=10, burn_in=15.0):
+def find_kendall_tau(t_c, indicator, K, t_axis, tau_thresh=0.8, M=20, burn_in=15.0):
     streak = 0
     for i in range(K, len(indicator)):
         if t_c is not None and t_axis[i] >= t_c:
