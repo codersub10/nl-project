@@ -65,18 +65,31 @@ def find_collapse_time(time, error):
             return time[i]
     return None
 
-def find_kendall_tau(t_c, indicator, K, t_axis):
-    t_alarm=None
-    n=0
+from scipy.stats import kendalltau
+import numpy as np
+
+def find_kendall_tau(t_c, indicator, K, t_axis, tau_thresh=0.8, M=10, burn_in=15.0):
+    streak = 0
     for i in range(K, len(indicator)):
         if t_c is not None and t_axis[i] >= t_c:
             break
 
-        tau, p_val = kendalltau(np.arange(K), indicator[i-K:i])
+        if t_axis[i] < burn_in:
+            continue
 
-        if tau > 0.8 and p_val < 0.05 and t_axis[i] >= 15:
-            n +=1 
-            t_alarm = t_axis[i]
-            break
+        window = indicator[i - K : i]
+        # Skip flat/NaN windows (e.g., after exact synchronization)
+        if np.any(np.isnan(window)) or np.var(window) == 0:
+            streak = 0
+            continue
 
-    return t_alarm
+        tau, p_val = kendalltau(np.arange(K), window)
+
+        if tau > tau_thresh and p_val < 0.05:
+            streak += 1
+            if streak >= M:
+                return t_axis[i]
+        else:
+            streak = 0
+
+    return None
