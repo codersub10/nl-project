@@ -70,10 +70,10 @@ time_axis_sf = np.arange(len(err_sf)) * 0.001
 
 W = 50
 
-sig_sw = np.mean(traj_sw[:, :, 0], axis=1)[::10]
-sig_sw_noise = np.mean(traj_sw_noise[:, :, 0], axis=1)[::10]
-sig_sf = np.mean(traj_sf[:, :, 0], axis=1)[::100]
-sig_sf_noise = np.mean(traj_sf_noise[:, :, 0], axis=1)[::100]
+sig_sw = err_sw[::10]
+sig_sw_noise = err_sw_noise[::10]
+sig_sf = err_sf[::100]
+sig_sf_noise =err_sf_noise[::100]
 
 t_axis_sw = time_axis_sw[::10][W-1:]
 t_axis_sf = time_axis_sf[::100][W-1:]
@@ -134,3 +134,32 @@ ax[2].legend()
 plt.tight_layout()
 plt.savefig("figures/early_warning_trackers.png", dpi=300)
 plt.show()
+
+np.savez(
+    "sim_data_seed41.npz",
+    # Time axes (full & downsampled)
+    time_axis_sw=time_axis_sw,
+    time_axis_sf=time_axis_sf,
+    t_axis_sw=t_axis_sw,
+    t_axis_sf=t_axis_sf,
+    # Epsilon histories
+    eps_history1=eps_history1,
+    eps_history2=eps_history2,
+    eps_history3=eps_history3,
+    eps_history4=eps_history4,
+    # Synchronization error E(t)
+    err_sw=err_sw,
+    err_sf=err_sf,
+    err_sw_noise=err_sw_noise,
+    err_sf_noise=err_sf_noise,
+    # Rolling variance
+    var_sw=var_sw,
+    var_sf=var_sf,
+    var_sw_noise=var_sw_noise,
+    var_sf_noise=var_sf_noise,
+    # Rolling lag-1 autocorrelation
+    autoc_sw=autoc_sw,
+    autoc_sf=autoc_sf,
+    autoc_sw_noise=autoc_sw_noise,
+    autoc_sf_noise=autoc_sf_noise,
+)
