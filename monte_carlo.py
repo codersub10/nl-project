@@ -65,7 +65,7 @@ if __name__ == "__main__":
     t0 = time.time()
     completed = 0
 
-    with open("mc_results_m20.csv", "w", newline="") as f:
+    with open("mc_results_m30.csv", "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow([
             "topology", "seed", "noise_level",
