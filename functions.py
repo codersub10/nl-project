@@ -29,7 +29,7 @@ def compute_sync_error(trajectory):
     node_deviations = np.linalg.norm(trajectory - mean_state, axis=2)
     return np.mean(node_deviations, axis=1) / 15.0
 
-def run_network_sim(N=50, k_neighbors=4, e_start=0.0, e_end=25.0, dt=0.01, t_max=100.0, seed=42, p=0.0, scale_free=False, noise_level=0.05):
+def run_network_sim(N=50, k_neighbors=4, e_start=0.0, e_end=25.0, dt=0.01, t_max=300.0, seed=42, p=0.0, scale_free=False, noise_level=0.05):
     rng = np.random.default_rng(seed=seed)
     epsilon = e_start
     
